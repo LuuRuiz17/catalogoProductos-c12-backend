@@ -8,6 +8,7 @@ export const crearProducto = async (req, res) => {
     try{
         // console.log(req)
         console.log(req.body)
+        // 2- Cargar el producto en la DB
         res.send("Desde crear producto")
     }catch(error){
         console.error(error)
