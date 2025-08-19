@@ -21,3 +21,15 @@ export const crearProducto = async (req, res) => {
         res.status(500).json({mensaje: "Error al crear el producto"});       
     }
 }
+
+export const obtenerProductos = async (req, res) => {
+    try{
+        // 1- Buscar los productos en la DB
+        const listaProductos = await Producto.find();
+        // 2- Responder con el status adecuado (200) y devolver los productos
+        res.status(201).json(listaProductos);
+    }catch(error){
+        console.error(error);
+        res.status(500).json({mensaje: "Error al obtener los producto"});
+    }
+}
