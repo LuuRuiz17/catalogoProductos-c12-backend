@@ -3,6 +3,8 @@ import cors from "cors";
 import morgan from "morgan";
 import path from "path";
 import { fileURLToPath } from "url";
+// Cargar la configuració de la DB 
+import "../db/config.js"
 
 // A este servidor lo tengo que importar/ejecutar en mi index.js
 export default class Server {
