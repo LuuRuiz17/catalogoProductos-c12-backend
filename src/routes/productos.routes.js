@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { prueba, crearProducto, obtenerProductos } from "../controllers/productos.controller.js";
+import { prueba, crearProducto, obtenerProductos, obtenerProductoPorID } from "../controllers/productos.controller.js";
 
 const router = Router();
 
 router.route("/prueba").get(prueba)
 // Para generar/crear algo se usa la solicitud POST
 router.route("/").post(crearProducto).get(obtenerProductos)
+router.route("/:id").get(obtenerProductoPorID)
 
 export default router
