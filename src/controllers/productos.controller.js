@@ -56,14 +56,30 @@ export const borrarProducto = async (req, res) => {
     try{
         // 1- Pedir a mongoose eliminar un producto por ID
         const productoEliminado = await Producto.findByIdAndDelete(req.params.id);
-        res.status(200).json({mensaje: "Producto eliminado correctamente"});
         // 2- Verificar que pude encontrar el producto a eliminar
         if(!productoEliminado){
             res.status(404).json({mensaje: "Producto no encontrado"});
         }
         // 3- Informar que se eliminó el producto
+        res.status(200).json({mensaje: "Producto eliminado correctamente"});
     }catch(error){
         console.error(error);
         res.status(500).json({mensaje: "No se pudo eliminar el producto por ID"})
+    }
+}
+
+export const editarProducto = async (req, res) => {
+    try{
+        // 1- Buscar el producto por ID y modificarlo
+        const productoEditado = await Producto.findByIdAndUpdate(req.params.id, req.body);
+        // 2- Verificar que pude encontrar el producto a editar
+        if(!productoEditado){
+            res.status(404).json({mensaje: "Producto no encontrado"});
+        }
+        // 3- Informar que se editóel producto
+        res.status(200).json({mensaje: "Producto editado correctamente"});
+    }catch(error){
+        console.error(error);
+        res.status(500).json({mensaje: "No se pudo editar el producto por ID"})
     }
 }
