@@ -51,3 +51,19 @@ export const obtenerProductoPorID = async (req, res) => {
         res.status(500).json({ mensaje: "Error al obtener el producto por ID" });
     }
 }
+
+export const borrarProducto = async (req, res) => {
+    try{
+        // 1- Pedir a mongoose eliminar un producto por ID
+        const productoEliminado = await Producto.findByIdAndDelete(req.params.id);
+        res.status(200).json({mensaje: "Producto eliminado correctamente"});
+        // 2- Verificar que pude encontrar el producto a eliminar
+        if(!productoEliminado){
+            res.status(404).json({mensaje: "Producto no encontrado"});
+        }
+        // 3- Informar que se eliminó el producto
+    }catch(error){
+        console.error(error);
+        res.status(500).json({mensaje: "No se pudo eliminar el producto por ID"})
+    }
+}
